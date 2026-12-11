@@ -1,54 +1,58 @@
 {
   "name": "@nexustech/svg-generator",
-  "version": "1.0.2",
-  "private": false,
-  "license": "Apache-2.0",
-  "author": "Daniel Bryar",
-  "description": "SVG Generator",
-  "main": "lib/generator.js",
-  "module": "lib/generator.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nexus-technolgy/svg-generator.git"
-  },
-  "files": [
-    "lib"
-  ],
+  "version": "2.0.0",
+  "description": "Placeholder images as SVG, generated in your own app or Worker, with no third-party requests or tracking.",
   "keywords": [
     "svg",
+    "placeholder",
+    "image",
     "generator",
-    "image"
+    "cloudflare-workers"
   ],
+  "homepage": "https://github.com/nexustech-au/svg-generator#readme",
+  "bugs": {
+    "url": "https://github.com/nexustech-au/svg-generator/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexustech-au/svg-generator.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Nexus Technology (https://nexustech.com.au)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "rm -rf dist && run-p type-check \"build:module\" \"build:app\" --",
-    "build:app": "vite build",
-    "build:module": "bun build ./src/generator.ts --outfile lib/generator.js --minify && tsc ./src/generator.ts --outDir lib --declaration --emitDeclarationOnly",
-    "test": "vitest",
-    "type-check": "vue-tsc --build --force",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
-    "format": "prettier --write src/"
+    "build": "rm -rf dist && bun build src/index.ts --outdir dist --target browser --format esm && tsc -p tsconfig.build.json && bun scripts/dts-extensions.ts",
+    "check": "biome check . && tsc --noEmit",
+    "fix": "biome check --write .",
+    "test": "bun test --coverage",
+    "dev": "bun scripts/dev.ts",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "vue": "^3.4.29",
-    "vue-router": "^4.3.3",
-    "@rushstack/eslint-patch": "^1.8.0",
-    "@tsconfig/node20": "^20.1.4",
-    "@types/jsdom": "^21.1.7",
-    "@types/node": "^20.14.5",
-    "@vitejs/plugin-vue": "^5.0.5",
-    "@vue/eslint-config-prettier": "^9.0.0",
-    "@vue/eslint-config-typescript": "^13.0.0",
-    "@vue/test-utils": "^2.4.6",
-    "@vue/tsconfig": "^0.5.1",
-    "eslint": "^8.57.0",
-    "eslint-plugin-vue": "^9.23.0",
-    "jsdom": "^24.1.0",
-    "npm-run-all2": "^6.2.0",
-    "prettier": "^3.2.5",
-    "typescript": "~5.4.0",
-    "vite": "^5.3.1",
-    "vitest": "^1.6.0",
-    "vue-tsc": "^2.0.21"
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2",
+    "wrangler": "^4"
+  },
+  "packageManager": "bun@1.4.4",
+  "publishConfig": {
+    "access": "public"
   }
 }

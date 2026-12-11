@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "svg-placeholder",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true
+  // The custom domain placeholder.nexustech.com.au is attached once the owner
+  // gives the go: "routes": [{ "pattern": "placeholder.nexustech.com.au", "custom_domain": true }]
+}
