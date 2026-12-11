@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "dynamic-svg",
+    "public": "public",
+    "redirects": [
+      { "source": "/", "destination": "https://svg-placeholder.dbryar.workers.dev/", "type": 302 },
+      {
+        "source": "/:path*",
+        "destination": "https://svg-placeholder.dbryar.workers.dev/:path",
+        "type": 302
+      }
+    ]
+  }
+}
