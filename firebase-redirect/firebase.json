@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "dynamic-svg",
+    "public": "public",
+    "redirects": [
+      { "source": "/", "destination": "https://placeholder.nexustech.com.au/", "type": 301 },
+      {
+        "source": "/:path*",
+        "destination": "https://placeholder.nexustech.com.au/:path",
+        "type": 301
+      }
+    ]
+  }
+}
