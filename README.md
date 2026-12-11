@@ -144,7 +144,7 @@ bun run dev      # the Worker on http://localhost:8788
 
 The hosted Worker deploys with `bunx wrangler deploy`.
 
-The version 1 demo at `dynamic-svg.web.app` now only redirects to the Worker, keeping the path, so old placeholder links still work. Its config is in `firebase-redirect/`; deploy it with `firebase deploy --only hosting --project dynamic-svg` from that folder.
+The version 1 demo at `dynamic-svg.web.app` now only redirects (301) to `placeholder.nexustech.com.au`, keeping the path and query, so old placeholder links still work. Its config is in `firebase-redirect/`; deploy it with `firebase deploy --only hosting --project dynamic-svg` from that folder.
 
 ### Releasing
 
